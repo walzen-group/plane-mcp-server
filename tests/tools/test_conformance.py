@@ -16,7 +16,9 @@ from plane_mcp.toolkit.governance import WORKSPACE_MANAGED
 from plane_mcp.toolkit.spec import action_names
 
 # Ratchets. Lowering these is routine; raising one is a design decision.
-LISTING_BUDGET_CHARS = 70_000
+# Fork: upstream's 73_600 plus 700 for this fork's workspace get_active/set_active
+# actions (+644 chars advertised). Re-derive on each upstream sync: upstream value + fork delta.
+LISTING_BUDGET_CHARS = 73_600 + 700
 MAX_ADVERTISED_TOOLS = 35  # strictest published client cap is 40 -- leave headroom
 NAME_BUDGET = 46  # 64-char provider limit, less room for a client prefix
 UNMAPPED_BUDGET = 7  # retired tools that cannot be aliased; see the test for the shape
@@ -66,6 +68,9 @@ CATALOGUE = [
     # Appended, not sorted in: see registry.py.
     "template",
     "collection",
+    "dashboard",
+    "view",
+    "workitem_subscriber",
 ]
 
 
